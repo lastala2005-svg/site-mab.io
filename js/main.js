@@ -13,7 +13,7 @@ import { applyTranslations, updateDocumentTitle } from './ui/translate-dom.js';
 import { initLanguageSwitcher, highlightActiveLanguage } from './ui/language-switcher.js';
 import { initMobileMenu } from './ui/mobile-menu.js';
 import { renderSpecialtiesList } from './ui/specialties-list.js';
-import { renderNewsList } from './ui/news-list.js';
+import { renderNewsList, renderLatestNews } from './ui/news-list.js';
 import { renderAdmissionDocuments } from './ui/admission-documents.js';
 import { renderContactDetails } from './ui/contact-details.js';
 import { initContactForm } from './ui/contact-form.js';
@@ -26,6 +26,7 @@ import { selectOne } from './utils/dom.js';
 const DYNAMIC_BLOCKS = [
   { containerId: 'specialties-list', render: renderSpecialtiesList },
   { containerId: 'news-list', render: renderNewsList },
+  { containerId: 'latest-news-list', render: renderLatestNews },
   { containerId: 'admission-documents-list', render: renderAdmissionDocuments },
 ];
 

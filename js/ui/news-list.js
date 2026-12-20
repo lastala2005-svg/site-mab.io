@@ -1,6 +1,7 @@
 /** Отображение новостей на основе data/news.js. */
 
 import { NEWS_ITEMS } from '../data/news.js';
+import { LATEST_NEWS_COUNT } from '../config/site-config.js';
 import { translate, hasTranslation } from '../services/translation-service.js';
 import { createElement, clearElement } from '../utils/dom.js';
 
@@ -15,7 +16,17 @@ function createNewsItem(newsItem, language) {
   return element;
 }
 
-export function renderNewsList(container, language) {
+function renderNewsItems(container, language, newsItems) {
   clearElement(container);
-  NEWS_ITEMS.forEach((newsItem) => container.append(createNewsItem(newsItem, language)));
+  newsItems.forEach((newsItem) => container.append(createNewsItem(newsItem, language)));
+}
+
+/** Полный список новостей (страница «Новости»). */
+export function renderNewsList(container, language) {
+  renderNewsItems(container, language, NEWS_ITEMS);
+}
+
+/** Несколько последних новостей (главная страница). */
+export function renderLatestNews(container, language) {
+  renderNewsItems(container, language, NEWS_ITEMS.slice(0, LATEST_NEWS_COUNT));
 }

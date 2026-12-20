@@ -7,6 +7,9 @@ export const DEFAULT_LANGUAGE = 'ru';
 export const SUPPORTED_LANGUAGES = ['ru', 'kk'];
 export const LANGUAGE_STORAGE_KEY = 'mab-site-language';
 
+/** Сколько последних новостей показывать на главной странице. */
+export const LATEST_NEWS_COUNT = 3;
+
 /** Подписи кнопок переключателя языка. */
 export const LANGUAGE_BUTTON_LABELS = { ru: 'RU', kk: 'ҚАЗ' };
 
