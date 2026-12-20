@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Колледж МАБ</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<script src="js/file-protocol-warning.js"></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body data-page="contacts">
+<header class="site-header" id="site-header"></header>
+<main class="site-main" id="main-content">
+<section class="page-section">
+<h1 data-i18n="nav.contacts"></h1>
+<div class="contacts-layout">
+<dl>
+<dt data-i18n="contacts.addressTitle"></dt><dd data-i18n="contacts.addressValue"></dd>
+<dt data-i18n="contacts.phoneTitle"></dt><dd id="contact-phones"></dd>
+<dt data-i18n="contacts.emailTitle"></dt><dd id="contact-email"></dd>
+<dt data-i18n="contacts.hoursTitle"></dt><dd data-i18n="contacts.hoursValue"></dd>
+<dt data-i18n="contacts.linksTitle"></dt><dd id="contact-links"></dd>
+</dl>
+<form id="contact-form" novalidate>
+<h3 data-i18n="contacts.form.title"></h3>
+<label><span data-i18n="contacts.form.name"></span><input name="name" autocomplete="name"></label>
+<label><span data-i18n="contacts.form.email"></span><input name="email" type="email" autocomplete="email"></label>
+<label><span data-i18n="contacts.form.message"></span><textarea name="message"></textarea></label>
+<button type="submit" data-i18n="contacts.form.submit"></button>
+<div id="form-message" class="form-message" role="status"></div>
+</form>
+</div>
+</section>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>
