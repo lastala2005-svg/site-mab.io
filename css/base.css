@@ -1,0 +1,109 @@
+/* ==========================================================================
+   base.css — переменные темы, сброс стилей и базовая типографика
+   ========================================================================== */
+
+:root {
+  /* Цвета (светлая тема по умолчанию) */
+  --color-background: #f4f5f8;
+  --color-surface: #ffffff;
+  --color-text: #1a2130;
+  --color-text-muted: #566077;
+  --color-border: #d8dde8;
+  --color-primary: #14315c;       /* тёмно-синий: заголовки, рамки */
+  --color-accent: #b3202a;        /* красный: акценты */
+  --color-header: #14315c;
+  --color-button: #b3202a;
+  --color-success: #1a7f4b;
+  --color-focus: #ff7b83;
+
+  /* Размеры */
+  --content-max-width: 1100px;
+
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Тёмная тема: автоматически по настройкам устройства */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-background: #0e1320;
+    --color-surface: #161d2d;
+    --color-text: #e8ecf4;
+    --color-text-muted: #9aa5ba;
+    --color-border: #2a3347;
+    --color-primary: #8fb0e8;
+    --color-accent: #ff7b83;
+    --color-header: #0b1f3f;
+    --color-success: #4cc38a;
+    color-scheme: dark;
+  }
+}
+
+/* Тёмная тема: принудительно через атрибут data-theme="dark" */
+:root[data-theme="dark"] {
+  --color-background: #0e1320;
+  --color-surface: #161d2d;
+  --color-text: #e8ecf4;
+  --color-text-muted: #9aa5ba;
+  --color-border: #2a3347;
+  --color-primary: #8fb0e8;
+  --color-accent: #ff7b83;
+  --color-header: #0b1f3f;
+  --color-success: #4cc38a;
+  color-scheme: dark;
+}
+
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Закрашивает область выреза (челки) телефона цветом шапки */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--color-header);
+  z-index: 30;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(26px, 5vw, 38px);
+  margin: 0 0 18px;
+  padding-left: 14px;
+  border-left: 6px solid var(--color-accent);
+}
+
+h3 { margin: 0 0 6px; font-size: 20px; }
+
+p { max-width: 70ch; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-main { animation: page-fade-in 0.25s ease-out; }
+  @keyframes page-fade-in { from { opacity: 0; } to { opacity: 1; } }
+}

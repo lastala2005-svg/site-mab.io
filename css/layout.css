@@ -1,0 +1,185 @@
+/* ==========================================================================
+   layout.css — каркас страницы: шапка, меню, подвал, плавающие элементы
+   ========================================================================== */
+
+/* ---------- Шапка ---------- */
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--color-header);
+  color: #fff;
+  border-bottom: 4px solid #b3202a;
+}
+
+.site-header__inner {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ---------- Логотип ---------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo__mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border-bottom: 4px solid #b3202a;
+}
+
+.logo__mark svg { width: 36px; height: 36px; }
+
+.logo__title {
+  display: block;
+  font: 700 18px/1.1 Georgia, "Times New Roman", serif;
+}
+
+.logo__subtitle { font-size: 12px; opacity: 0.85; }
+
+/* ---------- Переключатель языка и кнопка меню ---------- */
+.language-switcher__button,
+.menu-toggle {
+  padding: 5px 10px;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.language-switcher__button.is-active { background: #fff; color: #14315c; }
+
+.menu-toggle { display: none; }
+
+/* ---------- Главное меню ---------- */
+.main-nav { width: 100%; }
+
+.main-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-nav__link {
+  display: block;
+  padding: 6px 0;
+  border-bottom: 3px solid transparent;
+  color: #fff;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.main-nav__link:hover,
+.main-nav__link.is-active { border-bottom-color: var(--color-focus); }
+
+/* ---------- Основная область ---------- */
+.site-main {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+/* ---------- Подвал ---------- */
+.site-footer {
+  padding: 18px 16px;
+  background: var(--color-header);
+  border-top: 4px solid #b3202a;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 22px;
+  margin-bottom: 12px;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.social-links a:hover { text-decoration: underline; }
+.social-links svg { width: 22px; height: 22px; fill: currentColor; }
+
+/* ---------- Баннер «Остались вопросы?» ---------- */
+.question-banner-wrapper {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 16px 32px;
+}
+
+.question-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--color-header);
+  border-left: 8px solid #b3202a;
+  color: #fff;
+  font: 700 clamp(20px, 4vw, 28px) Georgia, serif;
+  text-decoration: none;
+}
+
+.question-banner svg { flex: none; width: 36px; height: 36px; fill: #fff; }
+
+/* ---------- Плавающая кнопка WhatsApp ---------- */
+.whatsapp-button {
+  position: fixed;
+  left: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.whatsapp-button svg { width: 32px; height: 32px; fill: #fff; }
+
+/* ---------- Предупреждение при открытии без сервера ---------- */
+.file-protocol-warning {
+  margin: 0;
+  padding: 12px 16px;
+  background: #fff3cd;
+  color: #5c4300;
+  font: 14px/1.4 system-ui, sans-serif;
+  text-align: center;
+}
+
+/* ---------- Мобильная версия меню ---------- */
+@media (max-width: 760px) {
+  .menu-toggle { display: block; }
+  .main-nav { display: none; }
+  .main-nav.is-open { display: block; }
+  .main-nav__list { flex-direction: column; gap: 0; }
+}
